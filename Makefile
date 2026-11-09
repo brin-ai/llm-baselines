@@ -1,7 +1,7 @@
 .PHONY: run
 
 # valores padrão
-INPUT_FILE = ./data/GivenWhenThenVerifiedLite.jsonl
+INPUT_FILE = ./data/GWT-Light.jsonl
 
 OUTPUT_FILE_SMALL = ./out/small.json
 OUTPUT_FILE_MEDIUM = ./out/medium.json

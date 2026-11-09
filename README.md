@@ -35,7 +35,7 @@ Arrange the replication files as follows:
 ```text
 approach/
 ├── data/
-│   └── GivenWhenThenVerifiedLite.jsonl   # GWT-Light source metadata
+│   └── GWT-Light.jsonl   # GWT-Light source metadata
 ├── out/
 │   ├── all.json                         # Recorded 171-snapshot baseline
 │   ├── all_summary.json                 # Recorded aggregate results
@@ -127,7 +127,7 @@ export GWT_SNAPSHOTS_DIR="/absolute/path/to/snapshots"
 export GWT_REPOSITORIES_DIR="/absolute/path/to/original"
 ```
 
-The following command builds `data/GivenWhenThenVerifiedLiteBaseline.jsonl` from the source metadata and reference results. Some application-code contents in the current metadata differ from the reference run, so it restores the recorded feature, application code, and target step definitions. It checks that every selected snapshot, original repository, and target file exists before writing the input.
+The following command builds `data/GWT-Light.jsonl` from the source metadata and reference results. Some application-code contents in the current metadata differ from the reference run, so it restores the recorded feature, application code, and target step definitions. It checks that every selected snapshot, original repository, and target file exists before writing the input.
 
 ```bash
 python - <<'PY'
@@ -140,7 +140,7 @@ from scripts.json_to_csv_consolidated import extract_snapshot_name
 
 snapshots = Path(os.environ["GWT_SNAPSHOTS_DIR"]).expanduser().resolve()
 repositories = Path(os.environ["GWT_REPOSITORIES_DIR"]).expanduser().resolve()
-source = Path("data/GivenWhenThenVerifiedLite.jsonl")
+source = Path("data/GWT-Light.jsonl")
 reference = json.loads(Path("out/all.json").read_text(encoding="utf-8"))
 entries = [json.loads(line) for line in source.read_text(encoding="utf-8").splitlines() if line.strip()]
 
@@ -179,7 +179,7 @@ for recorded in reference:
     prepared.append(entry)
 
 assert Counter(entry["language"] for entry in prepared) == {"java": 44, "nodejs": 38, "ruby": 89}
-output = Path("data/GivenWhenThenVerifiedLiteBaseline.jsonl")
+output = Path("data/GWT-Light.jsonl")
 output.write_text("".join(json.dumps(entry, ensure_ascii=False) + "\n" for entry in prepared), encoding="utf-8")
 print(f"Prepared {len(prepared)} snapshots: {output}")
 PY
@@ -194,7 +194,7 @@ Check model availability and all original repository paths:
 ```bash
 python -B src/main.py \
   --doctor \
-  --input-file data/GivenWhenThenVerifiedLiteBaseline.jsonl \
+  --input-file data/GWT-Light.jsonl \
   --model-size all \
   --provider openrouter \
   --doctor-sample-size 0
@@ -208,7 +208,7 @@ Start with one snapshot to verify generation and test execution. This makes six 
 
 ```bash
 python -B src/main.py \
-  --input-file data/GivenWhenThenVerifiedLiteBaseline.jsonl \
+  --input-file data/GWT-Light.jsonl \
   --output-file out/smoke.json \
   --model-size all \
   --provider openrouter \
@@ -221,7 +221,7 @@ Then run all 171 snapshots and export the new CSV:
 
 ```bash
 python -B src/main.py \
-  --input-file data/GivenWhenThenVerifiedLiteBaseline.jsonl \
+  --input-file data/GWT-Light.jsonl \
   --output-file out/replication.json \
   --model-size all \
   --provider openrouter \
