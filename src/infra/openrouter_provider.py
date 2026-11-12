@@ -219,7 +219,7 @@ class OpenRouterProvider(LLMProvider):
             "model": model_name,
             "messages": [{"role": "user", "content": prompt}],
             "max_tokens": 3000,
-            "temperature": 0.7,
+            "temperature": 0.1,
         }
 
         logger.info("Calling OpenRouter %s with %ss timeout...", model_name, timeout_seconds)

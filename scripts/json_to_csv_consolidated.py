@@ -309,8 +309,8 @@ def fmt(value):
 
 
 def main():
-    input_path = "all.json"
-    output_path = "results.csv"
+    input_path = "out/temperature-0.1/all.json"
+    output_path = "out/temperature-0.1/llm-baselines-results-0.1.csv"
 
     if len(sys.argv) > 1:
         input_path = sys.argv[1]
